@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Teacher Dashboard - EduGrade</title>
+<link rel="manifest" href="./manifest.json"/>
+<meta name="theme-color" content="#005bbf"/>
+<link rel="icon" href="./icon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="./icon.svg"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c1c6d6",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdfa0",
+                        "tertiary-container": "#987000",
+                        "on-background": "#181c20",
+                        "outline": "#727785",
+                        "inverse-primary": "#adc7ff",
+                        "on-surface-variant": "#414754",
+                        "secondary-fixed": "#89fa9b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#ffffff",
+                        "primary-fixed": "#d8e2ff",
+                        "primary-fixed-dim": "#adc7ff",
+                        "on-primary-fixed-variant": "#004493",
+                        "primary": "#005bbf",
+                        "on-secondary-fixed-variant": "#005320",
+                        "surface-tint": "#005bc0",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001a41",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "surface-variant": "#dfe3e8",
+                        "on-secondary-container": "#00722f",
+                        "surface-container": "#ebeef4",
+                        "surface": "#f7f9ff",
+                        "error-container": "#ffdad6",
+                        "background": "#f7f9ff",
+                        "surface-bright": "#f7f9ff",
+                        "on-secondary-fixed": "#002108",
+                        "on-tertiary-container": "#ffffff",
+                        "secondary": "#006e2c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f1f4fa",
+                        "tertiary-fixed-dim": "#fbbc05",
+                        "primary-container": "#1a73e8",
+                        "secondary-fixed-dim": "#6ddd81",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#86f898",
+                        "inverse-on-surface": "#eef1f7",
+                        "surface-container-high": "#e5e8ee",
+                        "on-tertiary-fixed": "#261a00",
+                        "surface-dim": "#d7dae0",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#dfe3e8",
+                        "inverse-surface": "#2d3135",
+                        "error": "#ba1a1a",
+                        "tertiary": "#795900",
+                        "on-surface": "#181c20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md flex min-h-screen">
+<!-- SideNavBar -->
+<nav aria-label="Main Navigation" class="docked h-screen left-0 w-64 border-r border-outline-variant shadow-sm bg-surface-container-low flex flex-col p-md gap-sm hidden md:flex">
+<div class="mb-lg px-sm">
+<h1 class="text-headline-sm font-headline-lg text-primary">EduGrade Pro</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Primary Admin</p>
+</div>
+<ul class="flex flex-col gap-sm flex-grow">
+<li>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container font-semibold rounded-lg text-label-md font-label-md transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="fill">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg text-label-md font-label-md transition-all hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">school</span>
+                    Classes
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg text-label-md font-label-md transition-all hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Students
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg text-label-md font-label-md transition-all hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+</nav>
+<div class="flex-grow flex flex-col w-full md:w-[calc(100%-16rem)]">
+<!-- TopAppBar (Mobile Only) -->
+<header class="border-b border-outline-variant bg-surface flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-50 md:hidden">
+<div class="flex items-center gap-md">
+<button aria-label="Menu" class="text-on-surface hover:bg-surface-container-high p-sm rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-md font-headline-md font-bold text-primary">EduGrade</span>
+</div>
+<div class="flex gap-sm">
+<button aria-label="notifications" class="text-on-surface hover:bg-surface-container-high p-sm rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover" data-alt="A detailed headshot portrait of a professional teacher in a bright, modern classroom setting. The lighting is soft and natural, casting gentle shadows. The teacher wears smart-casual attire. The image is cropped as a circular avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1BHMCyKux7EMVR-HP8pFBTlRt-49DPjwvKYBYcSaaGLGj1AsknyXuhJDlF9SB_sjplHZvxUtlCHplmuCBPB10w6o4mSjuEqacJ1tytvYhEOCC83rbsOLkxvY8aPnCN7HDt3i365g97yQduVJisJ25LpYdhMg1CTI6D8F0rlx-CX90R0pYNJZb4mh4-riSVDYw5Mq8Uyfq3vXkTQAdPMJSPEOD63RFtoHNchTuJet2nrd3_G3CXpO1"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow p-gutter md:p-lg overflow-y-auto w-full max-w-container-max mx-auto space-y-xl">
+<!-- Welcome Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h2 class="text-display-lg font-display-lg text-on-surface">¡Hola, Prof. García!</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant mt-sm">Term 2 is underway. Here is your daily overview.</p>
+</div>
+<div class="flex gap-md">
+<button class="bg-primary text-on-primary px-lg py-sm rounded-full font-label-md text-label-md flex items-center gap-sm hover:opacity-90 transition-opacity min-h-[40px]">
+<span class="material-symbols-outlined" data-weight="fill">upload</span>
+                        Subir Notas
+                    </button>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Main Content Column -->
+<div class="lg:col-span-8 space-y-xl">
+<!-- Mis Asignaturas -->
+<section aria-labelledby="asignaturas-heading">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-lg" id="asignaturas-heading">Mis Asignaturas</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg hover:shadow-sm transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="text-headline-sm font-headline-md font-semibold text-primary">Matemáticas 4º A</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">32 Estudiantes</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Grades Uploaded (Term 2)</span>
+<span class="font-bold text-on-surface">85%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-[4px]">
+<div class="bg-secondary h-[4px] rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-md text-label-md hover:underline">Ver Cuaderno</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg hover:shadow-sm transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h4 class="text-headline-sm font-headline-md font-semibold text-primary">Ciencias Naturales 4º B</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">28 Estudiantes</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined">science</span>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Grades Uploaded (Term 2)</span>
+<span class="font-bold text-on-surface">40%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-[4px]">
+<div class="bg-tertiary h-[4px] rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-md text-label-md hover:underline">Ver Cuaderno</button>
+</div>
+</article>
+</div>
+</section>
+</div>
+<!-- Sidebar Column -->
+<div class="lg:col-span-4 space-y-xl">
+<!-- Acciones Rápidas -->
+<section aria-labelledby="acciones-heading" class="bg-surface-container-low rounded-xl p-lg border border-outline-variant">
+<h3 class="text-headline-sm font-headline-md text-on-surface mb-md" id="acciones-heading">Acciones Rápidas</h3>
+<div class="space-y-md">
+<button class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex items-center gap-md hover:bg-surface-container-high transition-colors min-h-[40px]">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<span class="text-body-md font-body-md font-medium">Generar Reporte</span>
+</button>
+<button class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex items-center gap-md hover:bg-surface-container-high transition-colors min-h-[40px]">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+</div>
+<span class="text-body-md font-body-md font-medium">Contactar Padres</span>
+</button>
+</div>
+</section>
+<!-- Notifications -->
+<section aria-labelledby="notificaciones-heading" class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-headline-sm font-headline-md text-on-surface" id="notificaciones-heading">Notificaciones</h3>
+<span class="bg-error-container text-on-error-container text-label-sm font-label-sm px-2 py-1 rounded-full">2 Nuevas</span>
+</div>
+<ul class="space-y-md divide-y divide-outline-variant">
+<li class="pt-md first:pt-0 flex gap-md items-start">
+<span class="material-symbols-outlined text-error mt-xs">warning</span>
+<div>
+<p class="text-body-md font-body-md text-on-surface font-medium">Cierre de actas próximo</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">Faltan 3 días para el cierre del segundo trimestre.</p>
+</div>
+</li>
+<li class="pt-md flex gap-md items-start">
+<span class="material-symbols-outlined text-tertiary mt-xs">assignment_turned_in</span>
+<div>
+<p class="text-body-md font-body-md text-on-surface font-medium">Reunión de departamento</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">Mañana a las 11:00 AM en Sala 3.</p>
+</div>
+</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg px-gutter flex justify-between items-center mt-auto bg-surface-container-highest border-t border-outline-variant">
+<span class="text-label-md font-bold text-on-surface-variant">© 2024 EduGrade Automation. All rights reserved.</span>
+<div class="flex gap-md">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Support</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">School Info</a>
+</div>
+</footer>
+</div>
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(console.error));
+}
+</script>
+</body></html>
