@@ -1,728 +1,858 @@
 <!DOCTYPE html>
 <html class="light" lang="es">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Escolaris - Calificaciones</title>
-<link rel="manifest" href="./manifest.json"/>
-<meta name="theme-color" content="#005bbf"/>
-<link rel="icon" href="./icon.svg" type="image/svg+xml"/>
-<link rel="apple-touch-icon" href="./icon.svg"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-                  "outline-variant": "#c1c6d6",
-                  "on-tertiary": "#ffffff",
-                  "tertiary-fixed": "#ffdfa0",
-                  "tertiary-container": "#987000",
-                  "on-background": "#181c20",
-                  "outline": "#727785",
-                  "inverse-primary": "#adc7ff",
-                  "on-surface-variant": "#414754",
-                  "secondary-fixed": "#89fa9b",
-                  "on-secondary": "#ffffff",
-                  "on-primary-container": "#ffffff",
-                  "primary-fixed": "#d8e2ff",
-                  "primary-fixed-dim": "#adc7ff",
-                  "on-primary-fixed-variant": "#004493",
-                  "primary": "#005bbf",
-                  "on-secondary-fixed-variant": "#005320",
-                  "surface-tint": "#005bc0",
-                  "on-error-container": "#93000a",
-                  "on-primary-fixed": "#001a41",
-                  "on-tertiary-fixed-variant": "#5c4300",
-                  "surface-variant": "#dfe3e8",
-                  "on-secondary-container": "#00722f",
-                  "surface-container": "#ebeef4",
-                  "surface": "#f7f9ff",
-                  "error-container": "#ffdad6",
-                  "background": "#f7f9ff",
-                  "surface-bright": "#f7f9ff",
-                  "on-secondary-fixed": "#002108",
-                  "on-tertiary-container": "#ffffff",
-                  "secondary": "#006e2c",
-                  "surface-container-lowest": "#ffffff",
-                  "surface-container-low": "#f1f4fa",
-                  "tertiary-fixed-dim": "#fbbc05",
-                  "primary-container": "#1a73e8",
-                  "secondary-fixed-dim": "#6ddd81",
-                  "on-error": "#ffffff",
-                  "secondary-container": "#86f898",
-                  "inverse-on-surface": "#eef1f7",
-                  "surface-container-high": "#e5e8ee",
-                  "on-tertiary-fixed": "#261a00",
-                  "surface-dim": "#d7dae0",
-                  "on-primary": "#ffffff",
-                  "surface-container-highest": "#dfe3e8",
-                  "inverse-surface": "#2d3135",
-                  "error": "#ba1a1a",
-                  "tertiary": "#795900",
-                  "on-surface": "#181c20"
-          },
-          "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
-          "spacing": { "base": "4px", "lg": "24px", "sm": "8px", "xl": "32px", "xs": "4px", "md": "16px", "container-max": "1280px", "gutter": "24px" },
-          "fontFamily": {
-                  "display-lg": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"],
-                  "headline-md": ["Inter"], "body-lg": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Inter"]
-          },
-          "fontSize": {
-                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                  "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
-                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                  "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                  "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
-          }
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Escolaris - Calificaciones</title>
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#005bbf" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c1c6d6",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdfa0",
+                        "tertiary-container": "#987000",
+                        "on-background": "#181c20",
+                        "outline": "#727785",
+                        "inverse-primary": "#adc7ff",
+                        "on-surface-variant": "#414754",
+                        "secondary-fixed": "#89fa9b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#ffffff",
+                        "primary-fixed": "#d8e2ff",
+                        "primary-fixed-dim": "#adc7ff",
+                        "on-primary-fixed-variant": "#004493",
+                        "primary": "#005bbf",
+                        "on-secondary-fixed-variant": "#005320",
+                        "surface-tint": "#005bc0",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001a41",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "surface-variant": "#dfe3e8",
+                        "on-secondary-container": "#00722f",
+                        "surface-container": "#ebeef4",
+                        "surface": "#f7f9ff",
+                        "error-container": "#ffdad6",
+                        "background": "#f7f9ff",
+                        "surface-bright": "#f7f9ff",
+                        "on-secondary-fixed": "#002108",
+                        "on-tertiary-container": "#ffffff",
+                        "secondary": "#006e2c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f1f4fa",
+                        "tertiary-fixed-dim": "#fbbc05",
+                        "primary-container": "#1a73e8",
+                        "secondary-fixed-dim": "#6ddd81",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#86f898",
+                        "inverse-on-surface": "#eef1f7",
+                        "surface-container-high": "#e5e8ee",
+                        "on-tertiary-fixed": "#261a00",
+                        "surface-dim": "#d7dae0",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#dfe3e8",
+                        "inverse-surface": "#2d3135",
+                        "error": "#ba1a1a",
+                        "tertiary": "#795900",
+                        "on-surface": "#181c20"
+                    },
+                    "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    "spacing": { "base": "4px", "lg": "24px", "sm": "8px", "xl": "32px", "xs": "4px", "md": "16px", "container-max": "1280px", "gutter": "24px" },
+                    "fontFamily": {
+                        "display-lg": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"],
+                        "headline-md": ["Inter"], "body-lg": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
         }
-      }
-    }
-</script>
-<style>
-    .material-symbols-outlined {
-        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-    .material-symbols-outlined.fill {
-        font-variation-settings: 'FILL' 1;
-    }
-    .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
-    .table-scroll::-webkit-scrollbar-track { background: #f1f4fa; border-radius: 4px; }
-    .table-scroll::-webkit-scrollbar-thumb { background: #c1c6d6; border-radius: 4px; }
-    .table-scroll::-webkit-scrollbar-thumb:hover { background: #727785; }
-    .sticky-col { position: sticky; left: 0; background-color: inherit; z-index: 10; }
-    .sticky-header { position: sticky; top: 0; z-index: 20; }
-    .sticky-header-2 { position: sticky; top: 33px; z-index: 19; }
-    .sticky-corner { position: sticky; top: 0; left: 0; z-index: 30; }
-    .cell-input {
-        width: 100%; text-align: center; padding: 4px 2px; border-radius: 4px;
-        border: 1px solid transparent; background: transparent; outline: none; font-size: 13px;
-    }
-    .cell-input:hover { border-color: #c1c6d6; }
-    .cell-input:focus { border-color: #005bbf; box-shadow: 0 0 0 1px #005bbf; background: #fff; }
-    .rp-input { background: #fffbeb; }
-    .rp-input:not(:placeholder-shown) { font-weight: 600; }
-    .tab-btn { padding: 8px 16px; border-radius: 9999px; font-size: 14px; font-weight: 500; transition: all .15s; white-space: nowrap; }
-    .tab-btn.active { background: #005bbf; color: #fff; }
-    .tab-btn:not(.active) { color: #414754; }
-    .tab-btn:not(.active):hover { background: #ebeef4; }
-    .comp-purple-head { background: #ede9fe; color: #4c1d95; border-color: #c4b5fd; }
-    .comp-blue-head { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
-    .comp-green-head { background: #d1fae5; color: #064e3b; border-color: #6ee7b7; }
-    .comp-purple-total { background: #f5f3ff; }
-    .comp-blue-total { background: #f0f9ff; }
-    .comp-green-total { background: #ecfdf5; }
-    .modal-backdrop { background: rgba(24,28,32,0.5); }
-</style>
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .table-scroll::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+
+        .table-scroll::-webkit-scrollbar-track {
+            background: #f1f4fa;
+            border-radius: 4px;
+        }
+
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: #c1c6d6;
+            border-radius: 4px;
+        }
+
+        .table-scroll::-webkit-scrollbar-thumb:hover {
+            background: #727785;
+        }
+
+        .sticky-col {
+            position: sticky;
+            left: 0;
+            background-color: inherit;
+            z-index: 10;
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .sticky-header-2 {
+            position: sticky;
+            top: 33px;
+            z-index: 19;
+        }
+
+        .sticky-corner {
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 30;
+        }
+
+        .cell-input {
+            width: 100%;
+            text-align: center;
+            padding: 4px 2px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .cell-input:hover {
+            border-color: #c1c6d6;
+        }
+
+        .cell-input:focus {
+            border-color: #005bbf;
+            box-shadow: 0 0 0 1px #005bbf;
+            background: #fff;
+        }
+
+        .rp-input {
+            background: #fffbeb;
+        }
+
+        .rp-input:not(:placeholder-shown) {
+            font-weight: 600;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all .15s;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: #005bbf;
+            color: #fff;
+        }
+
+        .tab-btn:not(.active) {
+            color: #414754;
+        }
+
+        .tab-btn:not(.active):hover {
+            background: #ebeef4;
+        }
+
+        .comp-purple-head {
+            background: #ede9fe;
+            color: #4c1d95;
+            border-color: #c4b5fd;
+        }
+
+        .comp-blue-head {
+            background: #e0f2fe;
+            color: #0c4a6e;
+            border-color: #7dd3fc;
+        }
+
+        .comp-green-head {
+            background: #d1fae5;
+            color: #064e3b;
+            border-color: #6ee7b7;
+        }
+
+        .comp-purple-total {
+            background: #f5f3ff;
+        }
+
+        .comp-blue-total {
+            background: #f0f9ff;
+        }
+
+        .comp-green-total {
+            background: #ecfdf5;
+        }
+
+        .modal-backdrop {
+            background: rgba(24, 28, 32, 0.5);
+        }
+    </style>
 </head>
+
 <body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
 
-<header class="flex items-center justify-between w-full px-gutter h-16 sticky top-0 z-40 bg-surface border-b border-outline-variant shrink-0">
-    <div class="flex items-center gap-md min-w-0">
-        <a href="index.html" class="p-sm rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant" title="Inicio">
-            <span class="material-symbols-outlined">arrow_back</span>
-        </a>
-        <div class="min-w-0">
-            <h1 id="header-title" class="text-headline-sm font-headline-md font-bold text-primary truncate">Calificaciones</h1>
-            <p id="header-subtitle" class="text-label-sm font-label-sm text-on-surface-variant truncate"></p>
-        </div>
-    </div>
-    <div class="flex items-center gap-sm">
-        <span id="save-indicator" class="text-label-sm font-label-sm text-secondary opacity-0 transition-opacity duration-500">Guardado</span>
-        <button id="btn-export" class="p-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-colors" title="Exportar CSV">
-            <span class="material-symbols-outlined">download</span>
-        </button>
-        <button id="btn-settings" class="p-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-colors" title="Configuración">
-            <span class="material-symbols-outlined">settings</span>
-        </button>
-    </div>
-</header>
-
-<main class="flex-grow flex flex-col min-w-0 p-md md:p-lg gap-md max-w-container-max mx-auto w-full">
-    <div class="flex flex-wrap items-center gap-xs bg-surface-container-low p-xs rounded-full w-fit" id="tabs">
-        <button class="tab-btn active" data-tab="p1">Periodo 1</button>
-        <button class="tab-btn" data-tab="p2">Periodo 2</button>
-        <button class="tab-btn" data-tab="p3">Periodo 3</button>
-        <button class="tab-btn" data-tab="p4">Periodo 4</button>
-        <button class="tab-btn" data-tab="resumen">Resumen y Recuperación</button>
-    </div>
-
-    <p class="text-label-sm font-label-sm text-on-surface-variant" id="tab-hint"></p>
-
-    <div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col flex-1 relative">
-        <div class="p-sm border-b border-outline-variant bg-surface-container-lowest flex justify-between items-center gap-sm flex-wrap">
-            <div class="flex items-center gap-sm">
-                <div class="relative w-56">
-                    <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
-                    <input id="filter-input" class="w-full pl-xl pr-sm py-[6px] text-label-md font-label-md bg-surface-container-low border border-outline-variant rounded-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Filtrar estudiante..." type="text"/>
-                </div>
+    <header
+        class="flex items-center justify-between w-full px-gutter h-16 sticky top-0 z-40 bg-surface border-b border-outline-variant shrink-0">
+        <div class="flex items-center gap-md min-w-0">
+            <a href="index.html"
+                class="p-sm rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant"
+                title="Inicio">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <div class="min-w-0">
+                <h1 id="header-title" class="text-headline-sm font-headline-md font-bold text-primary truncate">
+                    Calificaciones</h1>
+                <p id="header-subtitle" class="text-label-sm font-label-sm text-on-surface-variant truncate"></p>
             </div>
-            <button id="btn-add-student" class="h-9 px-md flex items-center gap-xs text-label-md font-label-md bg-primary text-on-primary rounded-lg hover:bg-surface-tint transition-colors shadow-sm">
-                <span class="material-symbols-outlined text-[18px]">person_add</span>
-                Agregar estudiante
+        </div>
+        <div class="flex items-center gap-sm">
+            <span id="save-indicator"
+                class="text-label-sm font-label-sm text-secondary opacity-0 transition-opacity duration-500">Guardado</span>
+            <button id="btn-export"
+                class="p-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-colors"
+                title="Exportar CSV">
+                <span class="material-symbols-outlined">download</span>
+            </button>
+            <button id="btn-settings"
+                class="p-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-colors"
+                title="Configuración">
+                <span class="material-symbols-outlined">settings</span>
             </button>
         </div>
-        <div class="overflow-auto table-scroll flex-1 relative bg-surface-bright" id="table-container"></div>
-    </div>
-</main>
+    </header>
 
-<footer class="w-full py-md px-gutter flex justify-between items-center bg-surface-container-highest border-t border-outline-variant shrink-0">
-    <span class="text-label-sm font-label-sm text-on-surface-variant">© 2026 Escolaris.</span>
-    <span class="text-label-sm font-label-sm text-on-surface-variant hidden sm:block">RP = Recuperación Pedagógica (reemplaza la nota solo si es mayor)</span>
-</footer>
-
-<!-- Settings Modal -->
-<div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-md">
-    <div class="bg-surface rounded-xl shadow-lg w-full max-w-[720px] max-h-[85vh] flex flex-col">
-        <div class="p-md border-b border-outline-variant flex justify-between items-center">
-            <h2 class="text-headline-sm font-headline-md text-on-background">Configuración</h2>
-            <button id="btn-close-settings" class="p-xs rounded-full hover:bg-surface-container-high text-on-surface-variant">
-                <span class="material-symbols-outlined">close</span>
-            </button>
+    <main class="flex-grow flex flex-col min-w-0 p-md md:p-lg gap-md max-w-container-max mx-auto w-full">
+        <div class="flex flex-wrap items-center gap-xs bg-surface-container-low p-xs rounded-full w-fit" id="tabs">
+            <button class="tab-btn active" data-tab="p1">Periodo 1</button>
+            <button class="tab-btn" data-tab="p2">Periodo 2</button>
+            <button class="tab-btn" data-tab="p3">Periodo 3</button>
+            <button class="tab-btn" data-tab="p4">Periodo 4</button>
+            <button class="tab-btn" data-tab="resumen">Resumen y Recuperación</button>
         </div>
-        <div class="p-md overflow-auto flex-1" id="settings-body"></div>
-        <div class="p-md border-t border-outline-variant flex justify-between items-center">
-            <button id="btn-reset" class="text-error text-label-md font-label-md hover:underline">Restablecer valores por defecto</button>
-            <button id="btn-done-settings" class="bg-primary text-on-primary px-lg py-sm rounded-lg text-label-md font-label-md hover:bg-surface-tint transition-colors">Listo</button>
+
+        <p class="text-label-sm font-label-sm text-on-surface-variant" id="tab-hint"></p>
+
+        <div
+            class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col flex-1 relative">
+            <div
+                class="p-sm border-b border-outline-variant bg-surface-container-lowest flex justify-between items-center gap-sm flex-wrap">
+                <div class="flex items-center gap-sm">
+                    <div class="relative w-56">
+                        <span
+                            class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+                        <input id="filter-input"
+                            class="w-full pl-xl pr-sm py-[6px] text-label-md font-label-md bg-surface-container-low border border-outline-variant rounded-md focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                            placeholder="Filtrar estudiante..." type="text" />
+                    </div>
+                </div>
+                <button id="btn-add-student"
+                    class="h-9 px-md flex items-center gap-xs text-label-md font-label-md bg-primary text-on-primary rounded-lg hover:bg-surface-tint transition-colors shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">person_add</span>
+                    Agregar estudiante
+                </button>
+            </div>
+            <div class="overflow-auto table-scroll flex-1 relative bg-surface-bright" id="table-container"></div>
+        </div>
+    </main>
+
+    <footer
+        class="w-full py-md px-gutter flex justify-between items-center bg-surface-container-highest border-t border-outline-variant shrink-0">
+        <span class="text-label-sm font-label-sm text-on-surface-variant">© 2026 Escolaris.</span>
+        <span class="text-label-sm font-label-sm text-on-surface-variant hidden sm:block">RP = Recuperación Pedagógica
+            (reemplaza la nota solo si es mayor)</span>
+    </footer>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-md">
+        <div class="bg-surface rounded-xl shadow-lg w-full max-w-[720px] max-h-[85vh] flex flex-col">
+            <div class="p-md border-b border-outline-variant flex justify-between items-center">
+                <h2 class="text-headline-sm font-headline-md text-on-background">Configuración</h2>
+                <button id="btn-close-settings"
+                    class="p-xs rounded-full hover:bg-surface-container-high text-on-surface-variant">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-md overflow-auto flex-1" id="settings-body"></div>
+            <div class="p-md border-t border-outline-variant flex justify-between items-center">
+                <button id="btn-reset" class="text-error text-label-md font-label-md hover:underline">Restablecer
+                    valores por defecto</button>
+                <button id="btn-done-settings"
+                    class="bg-primary text-on-primary px-lg py-sm rounded-lg text-label-md font-label-md hover:bg-surface-tint transition-colors">Listo</button>
+            </div>
         </div>
     </div>
-</div>
 
-<script>
-(function () {
-    'use strict';
+    <script>
+            (function () {
+                'use strict';
 
-    var STORAGE_KEY = 'escolaris_gradebook_v1';
-    var PERIODS = [1, 2, 3, 4];
+                var STORAGE_KEY = 'escolaris_gradebook_v1';
+                var PERIODS = [1, 2, 3, 4];
 
-    function uid(prefix) {
-        return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    }
-
-    function escapeHtml(str) {
-        return String(str == null ? '' : str)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    function defaultState() {
-        return {
-            meta: { center: 'Centro Educativo', grade: '5to A Primaria', subject: 'Inglés' },
-            competencies: [
-                {
-                    id: 'A', name: 'Comprende y expresa información oral y escrita, ideas, sentimientos y valores culturales', color: 'purple',
-                    criteria: [
-                        { id: 'A1', name: 'Responde en forma oral y escrita e indicaciones, utilizando vocabulario y expresiones muy breves y sencillas en el idioma', weight: 35 },
-                        { id: 'A2', name: 'Cuaderno', weight: 30 },
-                        { id: 'A3', name: 'Se expresa de manera oral o escrita utilizando frases y oraciones muy sencillas y aisladas, para compartir información personal', weight: 35 }
-                    ]
-                },
-                {
-                    id: 'B', name: 'Comprende y expresa informaciones relevantes para resolver problemas y necesidades inmediatas de comunicación', color: 'blue',
-                    criteria: [
-                        { id: 'B1', name: 'Responde a preguntas e indicaciones en inglés, utilizando frases y oraciones muy breves y sencillas', weight: 35 },
-                        { id: 'B2', name: 'Comparte información personal, necesidades y situaciones problemáticas de su entorno inmediato', weight: 35 },
-                        { id: 'B3', name: 'Interactúa en el idioma inglés al describir elementos de su entorno inmediato relativos a temas simples', weight: 30 }
-                    ]
-                },
-                {
-                    id: 'C', name: 'Se relaciona con las demás personas y su entorno con cortesía, respeto y aceptación', color: 'green',
-                    criteria: [
-                        { id: 'C1', name: 'Se describe a sí mismo(a) y describe a otras personas en un plano de inclusión, colaboración y respeto', weight: 35 },
-                        { id: 'C2', name: 'Se identifica a sí mismo/a y a otras personas utilizando expresiones muy breves y sencillas', weight: 35 },
-                        { id: 'C3', name: 'Practica el cuidado de la salud, el entorno y el medio ambiente, valorando las opciones más favorables', weight: 30 }
-                    ]
+                function uid(prefix) {
+                    return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
                 }
-            ],
-            students: [
-                { id: uid('st'), name: 'Nombre y Apellido' },
-                { id: uid('st'), name: 'Nombre y Apellido' },
-                { id: uid('st'), name: 'Nombre y Apellido' },
-                { id: uid('st'), name: 'Nombre y Apellido' },
-                { id: uid('st'), name: 'Nombre y Apellido' }
-            ],
-            scores: {}
-        };
-    }
 
-    function loadState() {
-        try {
-            var raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return defaultState();
-            var parsed = JSON.parse(raw);
-            if (!parsed || !parsed.competencies || !parsed.students) return defaultState();
-            return parsed;
-        } catch (e) {
-            return defaultState();
-        }
-    }
+                function escapeHtml(str) {
+                    return String(str == null ? '' : str)
+                        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                }
 
-    var state = loadState();
-    var activeTab = 'p1';
-    var filterText = '';
-    var saveTimer = null;
+                function defaultState() {
+                    return {
+                        meta: { center: 'Centro Educativo', grade: '5to A Primaria', subject: 'Inglés' },
+                        competencies: [
+                            {
+                                id: 'A', name: 'Comprende y expresa información oral y escrita, ideas, sentimientos y valores culturales', color: 'purple',
+                                criteria: [
+                                    { id: 'A1', name: 'Responde en forma oral y escrita e indicaciones, utilizando vocabulario y expresiones muy breves y sencillas en el idioma', weight: 35 },
+                                    { id: 'A2', name: 'Cuaderno', weight: 30 },
+                                    { id: 'A3', name: 'Se expresa de manera oral o escrita utilizando frases y oraciones muy sencillas y aisladas, para compartir información personal', weight: 35 }
+                                ]
+                            },
+                            {
+                                id: 'B', name: 'Comprende y expresa informaciones relevantes para resolver problemas y necesidades inmediatas de comunicación', color: 'blue',
+                                criteria: [
+                                    { id: 'B1', name: 'Responde a preguntas e indicaciones en inglés, utilizando frases y oraciones muy breves y sencillas', weight: 35 },
+                                    { id: 'B2', name: 'Comparte información personal, necesidades y situaciones problemáticas de su entorno inmediato', weight: 35 },
+                                    { id: 'B3', name: 'Interactúa en el idioma inglés al describir elementos de su entorno inmediato relativos a temas simples', weight: 30 }
+                                ]
+                            },
+                            {
+                                id: 'C', name: 'Se relaciona con las demás personas y su entorno con cortesía, respeto y aceptación', color: 'green',
+                                criteria: [
+                                    { id: 'C1', name: 'Se describe a sí mismo(a) y describe a otras personas en un plano de inclusión, colaboración y respeto', weight: 35 },
+                                    { id: 'C2', name: 'Se identifica a sí mismo/a y a otras personas utilizando expresiones muy breves y sencillas', weight: 35 },
+                                    { id: 'C3', name: 'Practica el cuidado de la salud, el entorno y el medio ambiente, valorando las opciones más favorables', weight: 30 }
+                                ]
+                            }
+                        ],
+                        students: [
+                            { id: uid('st'), name: 'Nombre y Apellido' },
+                            { id: uid('st'), name: 'Nombre y Apellido' },
+                            { id: uid('st'), name: 'Nombre y Apellido' },
+                            { id: uid('st'), name: 'Nombre y Apellido' },
+                            { id: uid('st'), name: 'Nombre y Apellido' }
+                        ],
+                        scores: {}
+                    };
+                }
 
-    function saveState() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        var el = document.getElementById('save-indicator');
-        el.style.opacity = '1';
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(function () { el.style.opacity = '0'; }, 900);
-    }
+                function loadState() {
+                    try {
+                        var raw = localStorage.getItem(STORAGE_KEY);
+                        if (!raw) return defaultState();
+                        var parsed = JSON.parse(raw);
+                        if (!parsed || !parsed.competencies || !parsed.students) return defaultState();
+                        return parsed;
+                    } catch (e) {
+                        return defaultState();
+                    }
+                }
 
-    function getCell(studentId, period, compId) {
-        if (!state.scores[studentId]) state.scores[studentId] = {};
-        if (!state.scores[studentId][period]) state.scores[studentId][period] = {};
-        if (!state.scores[studentId][period][compId]) state.scores[studentId][period][compId] = { criteria: {}, rp: null };
-        return state.scores[studentId][period][compId];
-    }
+                var state = loadState();
+                var activeTab = 'p1';
+                var filterText = '';
+                var saveTimer = null;
 
-    function competencyMax(comp) {
-        return comp.criteria.reduce(function (s, c) { return s + (Number(c.weight) || 0); }, 0);
-    }
+                function saveState() {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    var el = document.getElementById('save-indicator');
+                    el.style.opacity = '1';
+                    clearTimeout(saveTimer);
+                    saveTimer = setTimeout(function () { el.style.opacity = '0'; }, 900);
+                }
 
-    function competencyHasData(studentId, period, comp) {
-        var cell = getCell(studentId, period, comp.id);
-        return comp.criteria.some(function (cr) {
-            return cell.criteria[cr.id] !== undefined && cell.criteria[cr.id] !== '' && cell.criteria[cr.id] !== null;
-        });
-    }
+                function getCell(studentId, period, compId) {
+                    if (!state.scores[studentId]) state.scores[studentId] = {};
+                    if (!state.scores[studentId][period]) state.scores[studentId][period] = {};
+                    if (!state.scores[studentId][period][compId]) state.scores[studentId][period][compId] = { criteria: {}, rp: null };
+                    return state.scores[studentId][period][compId];
+                }
 
-    function competencyTotal(studentId, period, comp) {
-        if (!competencyHasData(studentId, period, comp)) return null;
-        var cell = getCell(studentId, period, comp.id);
-        var sum = 0;
-        comp.criteria.forEach(function (cr) { sum += Number(cell.criteria[cr.id]) || 0; });
-        return sum;
-    }
+                function competencyMax(comp) {
+                    return comp.criteria.reduce(function (s, c) { return s + (Number(c.weight) || 0); }, 0);
+                }
 
-    function competencyRp(studentId, period, comp) {
-        var cell = getCell(studentId, period, comp.id);
-        return (cell.rp === null || cell.rp === undefined || cell.rp === '') ? null : Number(cell.rp);
-    }
+                function competencyHasData(studentId, period, comp) {
+                    var cell = getCell(studentId, period, comp.id);
+                    return comp.criteria.some(function (cr) {
+                        return cell.criteria[cr.id] !== undefined && cell.criteria[cr.id] !== '' && cell.criteria[cr.id] !== null;
+                    });
+                }
 
-    function rpApplies(studentId, period, comp) {
-        var rp = competencyRp(studentId, period, comp);
-        if (rp === null) return false;
-        var total = competencyTotal(studentId, period, comp);
-        return total === null || rp > total;
-    }
+                function competencyTotal(studentId, period, comp) {
+                    if (!competencyHasData(studentId, period, comp)) return null;
+                    var cell = getCell(studentId, period, comp.id);
+                    var sum = 0;
+                    comp.criteria.forEach(function (cr) { sum += Number(cell.criteria[cr.id]) || 0; });
+                    return sum;
+                }
 
-    function competencyFinal(studentId, period, comp) {
-        var total = competencyTotal(studentId, period, comp);
-        var rp = competencyRp(studentId, period, comp);
-        if (rp === null) return total;
-        if (total === null) return rp;
-        return Math.max(total, rp);
-    }
+                function competencyRp(studentId, period, comp) {
+                    var cell = getCell(studentId, period, comp.id);
+                    return (cell.rp === null || cell.rp === undefined || cell.rp === '') ? null : Number(cell.rp);
+                }
 
-    function avg(values) {
-        var nums = values.filter(function (v) { return typeof v === 'number' && !isNaN(v); });
-        if (!nums.length) return null;
-        return nums.reduce(function (a, b) { return a + b; }, 0) / nums.length;
-    }
+                function rpApplies(studentId, period, comp) {
+                    var rp = competencyRp(studentId, period, comp);
+                    if (rp === null) return false;
+                    var total = competencyTotal(studentId, period, comp);
+                    return total === null || rp > total;
+                }
 
-    function periodAverage(studentId, period) {
-        return avg(state.competencies.map(function (c) { return competencyFinal(studentId, period, c); }));
-    }
+                function competencyFinal(studentId, period, comp) {
+                    var total = competencyTotal(studentId, period, comp);
+                    var rp = competencyRp(studentId, period, comp);
+                    if (rp === null) return total;
+                    if (total === null) return rp;
+                    return Math.max(total, rp);
+                }
 
-    function finalCompetencyGrade(studentId, comp) {
-        return avg(PERIODS.map(function (p) { return competencyFinal(studentId, p, comp); }));
-    }
+                function avg(values) {
+                    var nums = values.filter(function (v) { return typeof v === 'number' && !isNaN(v); });
+                    if (!nums.length) return null;
+                    return Math.round(nums.reduce(function (a, b) { return a + b; }, 0) / nums.length);
+                }
 
-    function promedioFinalArea(studentId) {
-        return avg(state.competencies.map(function (c) { return finalCompetencyGrade(studentId, c); }));
-    }
+                function periodAverage(studentId, period) {
+                    return avg(state.competencies.map(function (c) { return competencyFinal(studentId, period, c); }));
+                }
 
-    function fmt(n) {
-        if (n === null || n === undefined || isNaN(n)) return '-';
-        return (Math.round(n * 10) / 10).toString();
-    }
+                function finalCompetencyGrade(studentId, comp) {
+                    var grade = avg(PERIODS.map(function (p) { return competencyFinal(studentId, p, comp); }));
+                    return grade === null ? null : Math.round(grade);
+                }
 
-    function initials(name) {
-        var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-        if (!parts.length) return '?';
-        return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
-    }
+                function promedioFinalArea(studentId) {
+                    var average = avg(state.competencies.map(function (c) { return finalCompetencyGrade(studentId, c); }));
+                    return average === null ? null : Math.round(average);
+                }
 
-    function visibleStudents() {
-        var f = filterText.trim().toLowerCase();
-        if (!f) return state.students;
-        return state.students.filter(function (s) { return s.name.toLowerCase().indexOf(f) !== -1; });
-    }
+                function fmt(n) {
+                    if (n === null || n === undefined || isNaN(n)) return '-';
+                    return (Math.round(n * 10) / 10).toString();
+                }
 
-    var headClass = { purple: 'comp-purple-head', blue: 'comp-blue-head', green: 'comp-green-head' };
-    var totalClass = { purple: 'comp-purple-total', blue: 'comp-blue-total', green: 'comp-green-total' };
+                function initials(name) {
+                    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+                    if (!parts.length) return '?';
+                    return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+                }
 
-    // ---------- Render: Detalle de periodo ----------
-    function renderPeriodTable(period) {
-        var students = visibleStudents();
-        var html = '<table class="w-full text-left border-collapse min-w-[1000px]">';
+                function visibleStudents() {
+                    var f = filterText.trim().toLowerCase();
+                    if (!f) return state.students;
+                    return state.students.filter(function (s) { return s.name.toLowerCase().indexOf(f) !== -1; });
+                }
 
-        html += '<thead>';
-        html += '<tr class="text-label-sm font-label-sm uppercase">';
-        html += '<th rowspan="2" class="p-md sticky-corner bg-surface-container-lowest font-semibold min-w-[220px] border-r border-b border-outline-variant align-bottom">Estudiante</th>';
-        state.competencies.forEach(function (comp) {
-            html += '<th colspan="' + (comp.criteria.length + 1) + '" class="p-sm sticky-header border-b border-r border-outline-variant text-center font-semibold ' + headClass[comp.color] + '" title="' + escapeHtml(comp.name) + '">' + comp.id + ' &middot; ' + escapeHtml(comp.name.length > 42 ? comp.name.slice(0, 42) + '…' : comp.name) + '</th>';
-        });
-        html += '<th rowspan="2" class="p-md sticky-header bg-surface-container-low text-primary font-semibold min-w-[110px] border-b border-outline-variant text-center align-bottom">Promedio<br/>del periodo</th>';
-        html += '</tr>';
+                var headClass = { purple: 'comp-purple-head', blue: 'comp-blue-head', green: 'comp-green-head' };
+                var totalClass = { purple: 'comp-purple-total', blue: 'comp-blue-total', green: 'comp-green-total' };
 
-        html += '<tr class="text-label-sm font-label-sm text-on-surface-variant">';
-        state.competencies.forEach(function (comp) {
-            comp.criteria.forEach(function (cr) {
-                html += '<th class="p-xs sticky-header-2 bg-surface-container-lowest border-b border-r border-outline-variant text-center font-normal min-w-[90px]" title="' + escapeHtml(cr.name) + '">' + escapeHtml(cr.name.length > 18 ? cr.name.slice(0, 18) + '…' : cr.name) + '<br/><span class="text-[10px] text-outline">/' + cr.weight + '</span></th>';
-            });
-            html += '<th class="p-xs sticky-header-2 border-b border-r border-outline-variant text-center font-semibold min-w-[70px] ' + totalClass[comp.color] + '">Total ' + comp.id + '</th>';
-        });
-        html += '</tr>';
-        html += '</thead><tbody class="text-body-md font-body-md">';
+                // ---------- Render: Detalle de periodo ----------
+                function renderPeriodTable(period) {
+                    var students = visibleStudents();
+                    var html = '<table class="w-full text-left border-collapse min-w-[1000px]">';
 
-        if (!students.length) {
-            var totalCols = 1 + state.competencies.reduce(function (s, c) { return s + c.criteria.length + 1; }, 0) + 1;
-            html += '<tr><td colspan="' + totalCols + '" class="p-lg text-center text-on-surface-variant">Sin estudiantes que coincidan.</td></tr>';
-        }
+                    html += '<thead>';
+                    html += '<tr class="text-label-sm font-label-sm uppercase">';
+                    html += '<th rowspan="2" class="p-md sticky-corner bg-surface-container-lowest font-semibold min-w-[220px] border-r border-b border-outline-variant align-bottom">Estudiante</th>';
+                    state.competencies.forEach(function (comp) {
+                        html += '<th colspan="' + (comp.criteria.length + 1) + '" class="p-sm sticky-header border-b border-r border-outline-variant text-center font-semibold ' + headClass[comp.color] + '" title="' + escapeHtml(comp.name) + '">' + comp.id + ' &middot; ' + escapeHtml(comp.name.length > 42 ? comp.name.slice(0, 42) + '…' : comp.name) + '</th>';
+                    });
+                    html += '<th rowspan="2" class="p-md sticky-header bg-surface-container-low text-primary font-semibold min-w-[110px] border-b border-outline-variant text-center align-bottom">Promedio<br/>del periodo</th>';
+                    html += '</tr>';
 
-        students.forEach(function (student, idx) {
-            var rowBg = idx % 2 === 0 ? 'bg-surface-bright' : 'bg-[#F8F9FA]';
-            html += '<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors ' + rowBg + '">';
-            html += '<td class="p-sm sticky-col border-r border-outline-variant ' + rowBg + '">';
-            html += '<div class="flex items-center gap-sm">';
-            html += '<div class="w-8 h-8 shrink-0 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center text-label-sm font-semibold">' + escapeHtml(initials(student.name)) + '</div>';
-            html += '<input class="cell-input text-left font-medium" style="text-align:left" data-action="student-name" data-student="' + student.id + '" value="' + escapeHtml(student.name) + '"/>';
-            html += '<button class="text-outline hover:text-error p-xs shrink-0" data-action="delete-student" data-student="' + student.id + '" title="Eliminar estudiante"><span class="material-symbols-outlined text-[18px]">delete</span></button>';
-            html += '</div></td>';
+                    html += '<tr class="text-label-sm font-label-sm text-on-surface-variant">';
+                    state.competencies.forEach(function (comp) {
+                        comp.criteria.forEach(function (cr) {
+                            html += '<th class="p-xs sticky-header-2 bg-surface-container-lowest border-b border-r border-outline-variant text-center font-normal min-w-[90px]" title="' + escapeHtml(cr.name) + '">' + escapeHtml(cr.name.length > 18 ? cr.name.slice(0, 18) + '…' : cr.name) + '<br/><span class="text-[10px] text-outline">/' + cr.weight + '</span></th>';
+                        });
+                        html += '<th class="p-xs sticky-header-2 border-b border-r border-outline-variant text-center font-semibold min-w-[70px] ' + totalClass[comp.color] + '">Total ' + comp.id + '</th>';
+                    });
+                    html += '</tr>';
+                    html += '</thead><tbody class="text-body-md font-body-md">';
 
-            state.competencies.forEach(function (comp) {
-                var cell = getCell(student.id, period, comp.id);
-                comp.criteria.forEach(function (cr) {
-                    var v = cell.criteria[cr.id];
-                    v = (v === undefined || v === null) ? '' : v;
-                    html += '<td class="p-xs border-r border-outline-variant">';
-                    html += '<input class="cell-input" type="number" min="0" max="' + cr.weight + '" step="0.1" placeholder="-" ';
-                    html += 'data-action="criteria" data-student="' + student.id + '" data-period="' + period + '" data-comp="' + comp.id + '" data-crit="' + cr.id + '" value="' + escapeHtml(v) + '"/>';
-                    html += '</td>';
+                    if (!students.length) {
+                        var totalCols = 1 + state.competencies.reduce(function (s, c) { return s + c.criteria.length + 1; }, 0) + 1;
+                        html += '<tr><td colspan="' + totalCols + '" class="p-lg text-center text-on-surface-variant">Sin estudiantes que coincidan.</td></tr>';
+                    }
+
+                    students.forEach(function (student, idx) {
+                        var rowBg = idx % 2 === 0 ? 'bg-surface-bright' : 'bg-[#F8F9FA]';
+                        html += '<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors ' + rowBg + '">';
+                        html += '<td class="p-sm sticky-col border-r border-outline-variant ' + rowBg + '">';
+                        html += '<div class="flex items-center gap-sm">';
+                        html += '<div class="w-8 h-8 shrink-0 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center text-label-sm font-semibold">' + escapeHtml(initials(student.name)) + '</div>';
+                        html += '<input class="cell-input text-left font-medium" style="text-align:left" data-action="student-name" data-student="' + student.id + '" value="' + escapeHtml(student.name) + '"/>';
+                        html += '<button class="text-outline hover:text-error p-xs shrink-0" data-action="delete-student" data-student="' + student.id + '" title="Eliminar estudiante"><span class="material-symbols-outlined text-[18px]">delete</span></button>';
+                        html += '</div></td>';
+
+                        state.competencies.forEach(function (comp) {
+                            var cell = getCell(student.id, period, comp.id);
+                            comp.criteria.forEach(function (cr) {
+                                var v = cell.criteria[cr.id];
+                                v = (v === undefined || v === null) ? '' : v;
+                                html += '<td class="p-xs border-r border-outline-variant">';
+                                html += '<input class="cell-input" type="number" min="0" max="' + cr.weight + '" step="1" placeholder="-" ';
+                                html += 'data-action="criteria" data-student="' + student.id + '" data-period="' + period + '" data-comp="' + comp.id + '" data-crit="' + cr.id + '" value="' + escapeHtml(v) + '"/>';
+                                html += '</td>';
+                            });
+                            var total = competencyTotal(student.id, period, comp);
+                            var applied = rpApplies(student.id, period, comp);
+                            html += '<td class="p-xs border-r border-outline-variant text-center font-semibold ' + totalClass[comp.color] + '">';
+                            html += '<span' + (applied ? ' class="text-tertiary" title="Nota de recuperación aplicada"' : '') + '>' + fmt(competencyFinal(student.id, period, comp)) + '</span>';
+                            if (total !== null && applied) html += '<div class="text-[10px] text-outline line-through">' + fmt(total) + '</div>';
+                            html += '</td>';
+                        });
+
+                        html += '<td class="p-sm text-center font-semibold bg-surface-container-low text-primary border-l border-outline-variant">' + fmt(periodAverage(student.id, period)) + '</td>';
+                        html += '</tr>';
+                    });
+
+                    html += '</tbody></table>';
+                    return html;
+                }
+
+                // ---------- Render: Resumen ----------
+                function renderResumen() {
+                    var students = visibleStudents();
+                    var html = '<table class="w-full text-left border-collapse min-w-[1500px]">';
+
+                    html += '<thead><tr class="text-label-sm font-label-sm uppercase">';
+                    html += '<th rowspan="2" class="p-md sticky-corner bg-surface-container-lowest font-semibold min-w-[200px] border-r border-b border-outline-variant align-bottom">Estudiante</th>';
+                    PERIODS.forEach(function (p) {
+                        html += '<th colspan="' + (state.competencies.length * 2) + '" class="p-xs sticky-header bg-surface-container-low border-b border-r border-outline-variant text-center font-semibold">Periodo ' + p + '</th>';
+                    });
+                    html += '<th colspan="' + state.competencies.length + '" class="p-xs sticky-header bg-error-container text-on-error-container border-b border-r border-outline-variant text-center font-semibold">Calificación Final</th>';
+                    html += '<th rowspan="2" class="p-md sticky-header bg-primary-container text-on-primary-container font-semibold min-w-[110px] border-b border-outline-variant text-center align-bottom">Promedio Final<br/>del Área</th>';
+                    html += '</tr><tr class="text-label-sm font-label-sm text-on-surface-variant">';
+                    PERIODS.forEach(function () {
+                        state.competencies.forEach(function (comp) {
+                            html += '<th colspan="2" class="p-xs sticky-header-2 border-b border-r border-outline-variant text-center font-semibold min-w-[110px] ' + totalClass[comp.color] + '" title="' + escapeHtml(comp.name) + '">' + comp.id + '</th>';
+                        });
+                    });
+                    state.competencies.forEach(function (comp) {
+                        html += '<th class="p-xs sticky-header-2 border-b border-r border-outline-variant text-center font-semibold min-w-[60px] ' + totalClass[comp.color] + '" title="' + escapeHtml(comp.name) + '">' + comp.id + '</th>';
+                    });
+                    html += '</tr></thead><tbody class="text-body-md font-body-md">';
+
+                    if (!students.length) {
+                        html += '<tr><td colspan="' + (2 + PERIODS.length * state.competencies.length * 2 + state.competencies.length) + '" class="p-lg text-center text-on-surface-variant">Sin estudiantes que coincidan.</td></tr>';
+                    }
+
+                    students.forEach(function (student, idx) {
+                        var rowBg = idx % 2 === 0 ? 'bg-surface-bright' : 'bg-[#F8F9FA]';
+                        html += '<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors ' + rowBg + '">';
+                        html += '<td class="p-sm sticky-col border-r border-outline-variant ' + rowBg + '">';
+                        html += '<div class="flex items-center gap-sm">';
+                        html += '<div class="w-8 h-8 shrink-0 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center text-label-sm font-semibold">' + escapeHtml(initials(student.name)) + '</div>';
+                        html += '<span class="font-medium truncate">' + escapeHtml(student.name) + '</span></div></td>';
+
+                        PERIODS.forEach(function (p) {
+                            state.competencies.forEach(function (comp) {
+                                var total = competencyTotal(student.id, p, comp);
+                                var rp = competencyRp(student.id, p, comp);
+                                var applied = rpApplies(student.id, p, comp);
+                                html += '<td class="p-xs border-r border-outline-variant text-center font-semibold ' + totalClass[comp.color] + '">';
+                                html += '<span' + (applied ? ' class="text-tertiary" title="Nota de recuperación aplicada"' : '') + '>' + fmt(competencyFinal(student.id, p, comp)) + '</span>';
+                                if (total !== null && applied) html += '<div class="text-[10px] text-outline line-through">' + fmt(total) + '</div>';
+                                html += '</td>';
+                                html += '<td class="p-xs border-r border-outline-variant text-center">';
+                                html += '<input class="cell-input rp-input" type="number" min="0" max="100" step="1" placeholder="-" title="Recuperación Pedagógica" ';
+                                html += 'data-action="rp" data-student="' + student.id + '" data-period="' + p + '" data-comp="' + comp.id + '" value="' + escapeHtml(rp === null ? '' : rp) + '"/>';
+                                html += '</td>';
+                            });
+                        });
+
+                        state.competencies.forEach(function (comp) {
+                            html += '<td class="p-sm border-r border-outline-variant text-center font-bold ' + totalClass[comp.color] + '">' + fmt(finalCompetencyGrade(student.id, comp)) + '</td>';
+                        });
+                        html += '<td class="p-sm text-center font-bold bg-primary-container text-on-primary-container border-l border-outline-variant">' + fmt(promedioFinalArea(student.id)) + '</td>';
+                        html += '</tr>';
+                    });
+
+                    html += '</tbody></table>';
+                    return html;
+                }
+
+                function render() {
+                    var container = document.getElementById('table-container');
+                    if (activeTab === 'resumen') {
+                        container.innerHTML = renderResumen();
+                        document.getElementById('tab-hint').textContent = 'Ingresa aquí la nota de Recuperación Pedagógica (RP) para cada competencia y periodo. Si la nota de RP es mayor que la nota original, la reemplaza automáticamente.';
+                    } else {
+                        var period = Number(activeTab.replace('p', ''));
+                        container.innerHTML = renderPeriodTable(period);
+                        document.getElementById('tab-hint').textContent = 'Ingresa las notas de cada criterio para el Periodo ' + period + '. El total de cada competencia se calcula automáticamente.';
+                    }
+                    document.getElementById('header-subtitle').textContent = state.meta.center + ' · ' + state.meta.grade + ' · ' + state.meta.subject;
+                }
+
+                // ---------- Event delegation on table ----------
+                document.getElementById('table-container').addEventListener('input', function (e) {
+                    var t = e.target;
+                    var action = t.getAttribute('data-action');
+                    if (!action) return;
+
+                    if (action === 'student-name') {
+                        var st = state.students.find(function (s) { return s.id === t.getAttribute('data-student'); });
+                        if (st) { st.name = t.value; saveState(); }
+                        return;
+                    }
+
+                    if (action === 'criteria') {
+                        var cell = getCell(t.getAttribute('data-student'), t.getAttribute('data-period'), t.getAttribute('data-comp'));
+                        var raw = t.value;
+                        var max = Number(t.getAttribute('max'));
+                        var num = raw === '' ? '' : Math.round(Math.max(0, Math.min(max, Number(raw))));
+                        cell.criteria[t.getAttribute('data-crit')] = num;
+                        saveState();
+                        render();
+                        return;
+                    }
+
+                    if (action === 'rp') {
+                        var cellRp = getCell(t.getAttribute('data-student'), t.getAttribute('data-period'), t.getAttribute('data-comp'));
+                        var rawRp = t.value;
+                        cellRp.rp = rawRp === '' ? null : Math.round(Math.max(0, Math.min(100, Number(rawRp))));
+                        saveState();
+                        render();
+                    }
                 });
-                var total = competencyTotal(student.id, period, comp);
-                var applied = rpApplies(student.id, period, comp);
-                html += '<td class="p-xs border-r border-outline-variant text-center font-semibold ' + totalClass[comp.color] + '">';
-                html += '<span' + (applied ? ' class="text-tertiary" title="Nota de recuperación aplicada"' : '') + '>' + fmt(competencyFinal(student.id, period, comp)) + '</span>';
-                if (total !== null && applied) html += '<div class="text-[10px] text-outline line-through">' + fmt(total) + '</div>';
-                html += '</td>';
-            });
 
-            html += '<td class="p-sm text-center font-semibold bg-surface-container-low text-primary border-l border-outline-variant">' + fmt(periodAverage(student.id, period)) + '</td>';
-            html += '</tr>';
-        });
-
-        html += '</tbody></table>';
-        return html;
-    }
-
-    // ---------- Render: Resumen ----------
-    function renderResumen() {
-        var students = visibleStudents();
-        var html = '<table class="w-full text-left border-collapse min-w-[1500px]">';
-
-        html += '<thead><tr class="text-label-sm font-label-sm uppercase">';
-        html += '<th rowspan="2" class="p-md sticky-corner bg-surface-container-lowest font-semibold min-w-[200px] border-r border-b border-outline-variant align-bottom">Estudiante</th>';
-        PERIODS.forEach(function (p) {
-            html += '<th colspan="' + (state.competencies.length * 2) + '" class="p-xs sticky-header bg-surface-container-low border-b border-r border-outline-variant text-center font-semibold">Periodo ' + p + '</th>';
-        });
-        html += '<th colspan="' + state.competencies.length + '" class="p-xs sticky-header bg-error-container text-on-error-container border-b border-r border-outline-variant text-center font-semibold">Calificación Final</th>';
-        html += '<th rowspan="2" class="p-md sticky-header bg-primary-container text-on-primary-container font-semibold min-w-[110px] border-b border-outline-variant text-center align-bottom">Promedio Final<br/>del Área</th>';
-        html += '</tr><tr class="text-label-sm font-label-sm text-on-surface-variant">';
-        PERIODS.forEach(function () {
-            state.competencies.forEach(function (comp) {
-                html += '<th colspan="2" class="p-xs sticky-header-2 border-b border-r border-outline-variant text-center font-semibold min-w-[110px] ' + totalClass[comp.color] + '" title="' + escapeHtml(comp.name) + '">' + comp.id + '</th>';
-            });
-        });
-        state.competencies.forEach(function (comp) {
-            html += '<th class="p-xs sticky-header-2 border-b border-r border-outline-variant text-center font-semibold min-w-[60px] ' + totalClass[comp.color] + '" title="' + escapeHtml(comp.name) + '">' + comp.id + '</th>';
-        });
-        html += '</tr></thead><tbody class="text-body-md font-body-md">';
-
-        if (!students.length) {
-            html += '<tr><td colspan="' + (2 + PERIODS.length * state.competencies.length * 2 + state.competencies.length) + '" class="p-lg text-center text-on-surface-variant">Sin estudiantes que coincidan.</td></tr>';
-        }
-
-        students.forEach(function (student, idx) {
-            var rowBg = idx % 2 === 0 ? 'bg-surface-bright' : 'bg-[#F8F9FA]';
-            html += '<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors ' + rowBg + '">';
-            html += '<td class="p-sm sticky-col border-r border-outline-variant ' + rowBg + '">';
-            html += '<div class="flex items-center gap-sm">';
-            html += '<div class="w-8 h-8 shrink-0 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center text-label-sm font-semibold">' + escapeHtml(initials(student.name)) + '</div>';
-            html += '<span class="font-medium truncate">' + escapeHtml(student.name) + '</span></div></td>';
-
-            PERIODS.forEach(function (p) {
-                state.competencies.forEach(function (comp) {
-                    var total = competencyTotal(student.id, p, comp);
-                    var rp = competencyRp(student.id, p, comp);
-                    var applied = rpApplies(student.id, p, comp);
-                    html += '<td class="p-xs border-r border-outline-variant text-center font-semibold ' + totalClass[comp.color] + '">';
-                    html += '<span' + (applied ? ' class="text-tertiary" title="Nota de recuperación aplicada"' : '') + '>' + fmt(competencyFinal(student.id, p, comp)) + '</span>';
-                    if (total !== null && applied) html += '<div class="text-[10px] text-outline line-through">' + fmt(total) + '</div>';
-                    html += '</td>';
-                    html += '<td class="p-xs border-r border-outline-variant text-center">';
-                    html += '<input class="cell-input rp-input" type="number" min="0" max="100" step="0.1" placeholder="-" title="Recuperación Pedagógica" ';
-                    html += 'data-action="rp" data-student="' + student.id + '" data-period="' + p + '" data-comp="' + comp.id + '" value="' + escapeHtml(rp === null ? '' : rp) + '"/>';
-                    html += '</td>';
+                document.getElementById('table-container').addEventListener('click', function (e) {
+                    var btn = e.target.closest('[data-action="delete-student"]');
+                    if (!btn) return;
+                    var id = btn.getAttribute('data-student');
+                    var st = state.students.find(function (s) { return s.id === id; });
+                    if (!st) return;
+                    if (!confirm('¿Eliminar a "' + st.name + '" y todas sus calificaciones?')) return;
+                    state.students = state.students.filter(function (s) { return s.id !== id; });
+                    delete state.scores[id];
+                    saveState();
+                    render();
                 });
-            });
 
-            state.competencies.forEach(function (comp) {
-                html += '<td class="p-sm border-r border-outline-variant text-center font-bold ' + totalClass[comp.color] + '">' + fmt(finalCompetencyGrade(student.id, comp)) + '</td>';
-            });
-            html += '<td class="p-sm text-center font-bold bg-primary-container text-on-primary-container border-l border-outline-variant">' + fmt(promedioFinalArea(student.id)) + '</td>';
-            html += '</tr>';
-        });
+                document.getElementById('btn-add-student').addEventListener('click', function () {
+                    state.students.push({ id: uid('st'), name: 'Nuevo estudiante' });
+                    saveState();
+                    render();
+                });
 
-        html += '</tbody></table>';
-        return html;
-    }
+                document.getElementById('filter-input').addEventListener('input', function (e) {
+                    filterText = e.target.value;
+                    render();
+                });
 
-    function render() {
-        var container = document.getElementById('table-container');
-        if (activeTab === 'resumen') {
-            container.innerHTML = renderResumen();
-            document.getElementById('tab-hint').textContent = 'Ingresa aquí la nota de Recuperación Pedagógica (RP) para cada competencia y periodo. Si la nota de RP es mayor que la nota original, la reemplaza automáticamente.';
-        } else {
-            var period = Number(activeTab.replace('p', ''));
-            container.innerHTML = renderPeriodTable(period);
-            document.getElementById('tab-hint').textContent = 'Ingresa las notas de cada criterio para el Periodo ' + period + '. El total de cada competencia se calcula automáticamente.';
-        }
-        document.getElementById('header-subtitle').textContent = state.meta.center + ' · ' + state.meta.grade + ' · ' + state.meta.subject;
-    }
+                document.getElementById('tabs').addEventListener('click', function (e) {
+                    var btn = e.target.closest('.tab-btn');
+                    if (!btn) return;
+                    activeTab = btn.getAttribute('data-tab');
+                    document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    render();
+                });
 
-    // ---------- Event delegation on table ----------
-    document.getElementById('table-container').addEventListener('input', function (e) {
-        var t = e.target;
-        var action = t.getAttribute('data-action');
-        if (!action) return;
+                // ---------- Export CSV ----------
+                document.getElementById('btn-export').addEventListener('click', function () {
+                    var rows = [];
+                    var header = ['Estudiante'];
+                    PERIODS.forEach(function (p) {
+                        state.competencies.forEach(function (comp) { header.push('P' + p + ' ' + comp.id); });
+                    });
+                    state.competencies.forEach(function (comp) { header.push('Final ' + comp.id); });
+                    header.push('Promedio Final del Área');
+                    rows.push(header);
 
-        if (action === 'student-name') {
-            var st = state.students.find(function (s) { return s.id === t.getAttribute('data-student'); });
-            if (st) { st.name = t.value; saveState(); }
-            return;
-        }
+                    state.students.forEach(function (student) {
+                        var row = [student.name];
+                        PERIODS.forEach(function (p) {
+                            state.competencies.forEach(function (comp) { row.push(fmt(competencyFinal(student.id, p, comp))); });
+                        });
+                        state.competencies.forEach(function (comp) { row.push(fmt(finalCompetencyGrade(student.id, comp))); });
+                        row.push(fmt(promedioFinalArea(student.id)));
+                        rows.push(row);
+                    });
 
-        if (action === 'criteria') {
-            var cell = getCell(t.getAttribute('data-student'), t.getAttribute('data-period'), t.getAttribute('data-comp'));
-            var raw = t.value;
-            var max = Number(t.getAttribute('max'));
-            var num = raw === '' ? '' : Math.max(0, Math.min(max, Number(raw)));
-            cell.criteria[t.getAttribute('data-crit')] = num;
-            saveState();
-            render();
-            return;
-        }
+                    var csv = rows.map(function (r) {
+                        return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+                    }).join('\n');
 
-        if (action === 'rp') {
-            var cellRp = getCell(t.getAttribute('data-student'), t.getAttribute('data-period'), t.getAttribute('data-comp'));
-            var rawRp = t.value;
-            cellRp.rp = rawRp === '' ? null : Math.max(0, Math.min(100, Number(rawRp)));
-            saveState();
-            render();
-        }
-    });
+                    var blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = (state.meta.subject || 'calificaciones').replace(/\s+/g, '_') + '.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                });
 
-    document.getElementById('table-container').addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-action="delete-student"]');
-        if (!btn) return;
-        var id = btn.getAttribute('data-student');
-        var st = state.students.find(function (s) { return s.id === id; });
-        if (!st) return;
-        if (!confirm('¿Eliminar a "' + st.name + '" y todas sus calificaciones?')) return;
-        state.students = state.students.filter(function (s) { return s.id !== id; });
-        delete state.scores[id];
-        saveState();
-        render();
-    });
+                // ---------- Settings modal ----------
+                function renderSettings() {
+                    var html = '';
+                    html += '<div class="grid grid-cols-1 sm:grid-cols-3 gap-md mb-lg">';
+                    html += fieldHtml('meta-center', 'Centro Educativo', state.meta.center);
+                    html += fieldHtml('meta-grade', 'Grado / Sección', state.meta.grade);
+                    html += fieldHtml('meta-subject', 'Asignatura', state.meta.subject);
+                    html += '</div>';
 
-    document.getElementById('btn-add-student').addEventListener('click', function () {
-        state.students.push({ id: uid('st'), name: 'Nuevo estudiante' });
-        saveState();
-        render();
-    });
+                    state.competencies.forEach(function (comp) {
+                        var max = competencyMax(comp);
+                        html += '<div class="border border-outline-variant rounded-lg p-md mb-md">';
+                        html += '<div class="flex items-center gap-sm mb-sm">';
+                        html += '<span class="w-3 h-3 rounded-full shrink-0 ' + (comp.color === 'purple' ? 'bg-violet-400' : comp.color === 'blue' ? 'bg-sky-400' : 'bg-emerald-400') + '"></span>';
+                        html += '<input class="flex-1 border border-outline-variant rounded-md p-sm text-body-md" data-action="comp-name" data-comp="' + comp.id + '" value="' + escapeHtml(comp.name) + '"/>';
+                        html += '</div>';
+                        comp.criteria.forEach(function (cr) {
+                            html += '<div class="flex items-center gap-sm mb-xs">';
+                            html += '<input class="flex-1 border border-outline-variant rounded-md p-sm text-body-md" data-action="crit-name" data-comp="' + comp.id + '" data-crit="' + cr.id + '" value="' + escapeHtml(cr.name) + '"/>';
+                            html += '<input class="w-20 border border-outline-variant rounded-md p-sm text-body-md text-center" type="number" min="0" data-action="crit-weight" data-comp="' + comp.id + '" data-crit="' + cr.id + '" value="' + cr.weight + '"/>';
+                            html += '<button class="text-outline hover:text-error p-xs" data-action="crit-delete" data-comp="' + comp.id + '" data-crit="' + cr.id + '"><span class="material-symbols-outlined text-[18px]">close</span></button>';
+                            html += '</div>';
+                        });
+                        html += '<div class="flex items-center justify-between mt-sm">';
+                        html += '<button class="text-primary text-label-md font-label-md hover:underline" data-action="crit-add" data-comp="' + comp.id + '">+ Agregar criterio</button>';
+                        html += '<span class="text-label-sm font-label-sm ' + (max === 100 ? 'text-secondary' : 'text-error') + '" data-sum-for="' + comp.id + '">Suma de pesos: ' + max + ' / 100</span>';
+                        html += '</div></div>';
+                    });
 
-    document.getElementById('filter-input').addEventListener('input', function (e) {
-        filterText = e.target.value;
-        render();
-    });
+                    document.getElementById('settings-body').innerHTML = html;
+                }
 
-    document.getElementById('tabs').addEventListener('click', function (e) {
-        var btn = e.target.closest('.tab-btn');
-        if (!btn) return;
-        activeTab = btn.getAttribute('data-tab');
-        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        render();
-    });
+                function fieldHtml(key, label, value) {
+                    return '<label class="block"><span class="text-label-sm font-label-sm text-on-surface-variant">' + label + '</span>' +
+                        '<input class="w-full mt-xs border border-outline-variant rounded-md p-sm text-body-md" data-action="' + key + '" value="' + escapeHtml(value) + '"/></label>';
+                }
 
-    // ---------- Export CSV ----------
-    document.getElementById('btn-export').addEventListener('click', function () {
-        var rows = [];
-        var header = ['Estudiante'];
-        PERIODS.forEach(function (p) {
-            state.competencies.forEach(function (comp) { header.push('P' + p + ' ' + comp.id); });
-        });
-        state.competencies.forEach(function (comp) { header.push('Final ' + comp.id); });
-        header.push('Promedio Final del Área');
-        rows.push(header);
+                document.getElementById('btn-settings').addEventListener('click', function () {
+                    renderSettings();
+                    var modal = document.getElementById('settings-modal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                });
 
-        state.students.forEach(function (student) {
-            var row = [student.name];
-            PERIODS.forEach(function (p) {
-                state.competencies.forEach(function (comp) { row.push(fmt(competencyFinal(student.id, p, comp))); });
-            });
-            state.competencies.forEach(function (comp) { row.push(fmt(finalCompetencyGrade(student.id, comp))); });
-            row.push(fmt(promedioFinalArea(student.id)));
-            rows.push(row);
-        });
+                function closeSettings() {
+                    var modal = document.getElementById('settings-modal');
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    saveState();
+                    render();
+                }
+                document.getElementById('btn-close-settings').addEventListener('click', closeSettings);
+                document.getElementById('btn-done-settings').addEventListener('click', closeSettings);
 
-        var csv = rows.map(function (r) {
-            return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
-        }).join('\n');
+                document.getElementById('settings-body').addEventListener('input', function (e) {
+                    var t = e.target;
+                    var action = t.getAttribute('data-action');
+                    if (!action) return;
 
-        var blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = (state.meta.subject || 'calificaciones').replace(/\s+/g, '_') + '.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    });
+                    if (action === 'meta-center') state.meta.center = t.value;
+                    else if (action === 'meta-grade') state.meta.grade = t.value;
+                    else if (action === 'meta-subject') state.meta.subject = t.value;
+                    else if (action === 'comp-name') {
+                        var comp = state.competencies.find(function (c) { return c.id === t.getAttribute('data-comp'); });
+                        if (comp) comp.name = t.value;
+                    } else if (action === 'crit-name') {
+                        var comp2 = state.competencies.find(function (c) { return c.id === t.getAttribute('data-comp'); });
+                        var cr = comp2 && comp2.criteria.find(function (c) { return c.id === t.getAttribute('data-crit'); });
+                        if (cr) cr.name = t.value;
+                    } else if (action === 'crit-weight') {
+                        var comp3 = state.competencies.find(function (c) { return c.id === t.getAttribute('data-comp'); });
+                        var cr2 = comp3 && comp3.criteria.find(function (c) { return c.id === t.getAttribute('data-crit'); });
+                        if (cr2) {
+                            cr2.weight = Math.max(0, Number(t.value) || 0);
+                            var sumEl = document.querySelector('[data-sum-for="' + comp3.id + '"]');
+                            var sum = competencyMax(comp3);
+                            sumEl.textContent = 'Suma de pesos: ' + sum + ' / 100';
+                            sumEl.className = 'text-label-sm font-label-sm ' + (sum === 100 ? 'text-secondary' : 'text-error');
+                        }
+                    }
+                    saveState();
+                });
 
-    // ---------- Settings modal ----------
-    function renderSettings() {
-        var html = '';
-        html += '<div class="grid grid-cols-1 sm:grid-cols-3 gap-md mb-lg">';
-        html += fieldHtml('meta-center', 'Centro Educativo', state.meta.center);
-        html += fieldHtml('meta-grade', 'Grado / Sección', state.meta.grade);
-        html += fieldHtml('meta-subject', 'Asignatura', state.meta.subject);
-        html += '</div>';
+                document.getElementById('settings-body').addEventListener('click', function (e) {
+                    var addBtn = e.target.closest('[data-action="crit-add"]');
+                    var delBtn = e.target.closest('[data-action="crit-delete"]');
+                    if (addBtn) {
+                        var comp = state.competencies.find(function (c) { return c.id === addBtn.getAttribute('data-comp'); });
+                        if (comp) {
+                            comp.criteria.push({ id: uid('cr'), name: 'Nuevo criterio', weight: 0 });
+                            saveState();
+                            renderSettings();
+                        }
+                    }
+                    if (delBtn) {
+                        var comp2 = state.competencies.find(function (c) { return c.id === delBtn.getAttribute('data-comp'); });
+                        if (comp2 && comp2.criteria.length > 1) {
+                            comp2.criteria = comp2.criteria.filter(function (c) { return c.id !== delBtn.getAttribute('data-crit'); });
+                            saveState();
+                            renderSettings();
+                        } else {
+                            alert('Cada competencia debe tener al menos un criterio.');
+                        }
+                    }
+                });
 
-        state.competencies.forEach(function (comp) {
-            var max = competencyMax(comp);
-            html += '<div class="border border-outline-variant rounded-lg p-md mb-md">';
-            html += '<div class="flex items-center gap-sm mb-sm">';
-            html += '<span class="w-3 h-3 rounded-full shrink-0 ' + (comp.color === 'purple' ? 'bg-violet-400' : comp.color === 'blue' ? 'bg-sky-400' : 'bg-emerald-400') + '"></span>';
-            html += '<input class="flex-1 border border-outline-variant rounded-md p-sm text-body-md" data-action="comp-name" data-comp="' + comp.id + '" value="' + escapeHtml(comp.name) + '"/>';
-            html += '</div>';
-            comp.criteria.forEach(function (cr) {
-                html += '<div class="flex items-center gap-sm mb-xs">';
-                html += '<input class="flex-1 border border-outline-variant rounded-md p-sm text-body-md" data-action="crit-name" data-comp="' + comp.id + '" data-crit="' + cr.id + '" value="' + escapeHtml(cr.name) + '"/>';
-                html += '<input class="w-20 border border-outline-variant rounded-md p-sm text-body-md text-center" type="number" min="0" data-action="crit-weight" data-comp="' + comp.id + '" data-crit="' + cr.id + '" value="' + cr.weight + '"/>';
-                html += '<button class="text-outline hover:text-error p-xs" data-action="crit-delete" data-comp="' + comp.id + '" data-crit="' + cr.id + '"><span class="material-symbols-outlined text-[18px]">close</span></button>';
-                html += '</div>';
-            });
-            html += '<div class="flex items-center justify-between mt-sm">';
-            html += '<button class="text-primary text-label-md font-label-md hover:underline" data-action="crit-add" data-comp="' + comp.id + '">+ Agregar criterio</button>';
-            html += '<span class="text-label-sm font-label-sm ' + (max === 100 ? 'text-secondary' : 'text-error') + '" data-sum-for="' + comp.id + '">Suma de pesos: ' + max + ' / 100</span>';
-            html += '</div></div>';
-        });
+                document.getElementById('btn-reset').addEventListener('click', function () {
+                    if (!confirm('Esto borrará todos los estudiantes y notas ingresadas. ¿Continuar?')) return;
+                    state = defaultState();
+                    saveState();
+                    renderSettings();
+                    render();
+                });
 
-        document.getElementById('settings-body').innerHTML = html;
-    }
+                // ---------- PWA ----------
+                if ('serviceWorker' in navigator) {
+                    window.addEventListener('load', function () {
+                        navigator.serviceWorker.register('./service-worker.js').catch(function (err) { console.error(err); });
+                    });
+                }
 
-    function fieldHtml(key, label, value) {
-        return '<label class="block"><span class="text-label-sm font-label-sm text-on-surface-variant">' + label + '</span>' +
-            '<input class="w-full mt-xs border border-outline-variant rounded-md p-sm text-body-md" data-action="' + key + '" value="' + escapeHtml(value) + '"/></label>';
-    }
-
-    document.getElementById('btn-settings').addEventListener('click', function () {
-        renderSettings();
-        var modal = document.getElementById('settings-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-    });
-
-    function closeSettings() {
-        var modal = document.getElementById('settings-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        saveState();
-        render();
-    }
-    document.getElementById('btn-close-settings').addEventListener('click', closeSettings);
-    document.getElementById('btn-done-settings').addEventListener('click', closeSettings);
-
-    document.getElementById('settings-body').addEventListener('input', function (e) {
-        var t = e.target;
-        var action = t.getAttribute('data-action');
-        if (!action) return;
-
-        if (action === 'meta-center') state.meta.center = t.value;
-        else if (action === 'meta-grade') state.meta.grade = t.value;
-        else if (action === 'meta-subject') state.meta.subject = t.value;
-        else if (action === 'comp-name') {
-            var comp = state.competencies.find(function (c) { return c.id === t.getAttribute('data-comp'); });
-            if (comp) comp.name = t.value;
-        } else if (action === 'crit-name') {
-            var comp2 = state.competencies.find(function (c) { return c.id === t.getAttribute('data-comp'); });
-            var cr = comp2 && comp2.criteria.find(function (c) { return c.id === t.getAttribute('data-crit'); });
-            if (cr) cr.name = t.value;
-        } else if (action === 'crit-weight') {
-            var comp3 = state.competencies.find(function (c) { return c.id === t.getAttribute('data-comp'); });
-            var cr2 = comp3 && comp3.criteria.find(function (c) { return c.id === t.getAttribute('data-crit'); });
-            if (cr2) {
-                cr2.weight = Math.max(0, Number(t.value) || 0);
-                var sumEl = document.querySelector('[data-sum-for="' + comp3.id + '"]');
-                var sum = competencyMax(comp3);
-                sumEl.textContent = 'Suma de pesos: ' + sum + ' / 100';
-                sumEl.className = 'text-label-sm font-label-sm ' + (sum === 100 ? 'text-secondary' : 'text-error');
-            }
-        }
-        saveState();
-    });
-
-    document.getElementById('settings-body').addEventListener('click', function (e) {
-        var addBtn = e.target.closest('[data-action="crit-add"]');
-        var delBtn = e.target.closest('[data-action="crit-delete"]');
-        if (addBtn) {
-            var comp = state.competencies.find(function (c) { return c.id === addBtn.getAttribute('data-comp'); });
-            if (comp) {
-                comp.criteria.push({ id: uid('cr'), name: 'Nuevo criterio', weight: 0 });
-                saveState();
-                renderSettings();
-            }
-        }
-        if (delBtn) {
-            var comp2 = state.competencies.find(function (c) { return c.id === delBtn.getAttribute('data-comp'); });
-            if (comp2 && comp2.criteria.length > 1) {
-                comp2.criteria = comp2.criteria.filter(function (c) { return c.id !== delBtn.getAttribute('data-crit'); });
-                saveState();
-                renderSettings();
-            } else {
-                alert('Cada competencia debe tener al menos un criterio.');
-            }
-        }
-    });
-
-    document.getElementById('btn-reset').addEventListener('click', function () {
-        if (!confirm('Esto borrará todos los estudiantes y notas ingresadas. ¿Continuar?')) return;
-        state = defaultState();
-        saveState();
-        renderSettings();
-        render();
-    });
-
-    // ---------- PWA ----------
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-            navigator.serviceWorker.register('./service-worker.js').catch(function (err) { console.error(err); });
-        });
-    }
-
-    render();
-})();
-</script>
+                render();
+            })();
+    </script>
 </body>
+
 </html>
