@@ -93,80 +93,108 @@
     }
 </style>
 </head>
-<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
-<header class="w-full px-gutter h-16 flex items-center justify-between border-b border-outline-variant bg-surface">
-    <div class="flex items-center gap-sm">
-        <img alt="Escolaris" class="w-8 h-8" src="icon.svg"/>
-        <span class="text-headline-md font-headline-md font-bold text-primary">Escolaris</span>
-    </div>
-    <span class="text-label-sm font-label-sm text-on-surface-variant hidden sm:block">Escolaris</span>
-</header>
+<body class="bg-[#eef2f7] text-on-background font-body-md min-h-screen flex flex-col">
+    <div class="flex-1 min-h-screen flex overflow-hidden">
+        <section class="relative flex-1 min-h-screen bg-[#dfe6ee] overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="absolute inset-0 bg-[#dfe3e6]/30 backdrop-blur-[2px]"></div>
 
-<main class="flex-grow flex flex-col items-center justify-center p-gutter">
-    <div class="w-full max-w-[880px] flex flex-col gap-xl">
-        <div class="text-center">
-            <h1 class="text-display-lg font-display-lg text-on-background">¡Bienvenido/a!</h1>
-            <p class="text-body-lg font-body-lg text-on-surface-variant mt-sm">Selecciona una sección para continuar.</p>
+            <div class="absolute inset-x-0 bottom-0 px-8 sm:px-12 lg:px-14 pb-8 sm:pb-12 lg:pb-16">
+                <h1 class="max-w-[640px] text-[2.4rem] sm:text-[3rem] lg:text-[4.2rem] leading-[0.96] tracking-[-0.05em] font-extrabold text-[#0d1b2a]">
+                    Potenciando el futuro<br/>de la educación.
+                </h1>
+                <p class="max-w-[700px] mt-5 text-[1.1rem] sm:text-[1.3rem] lg:text-[1.65rem] leading-relaxed text-[#1f2d3d]">
+                    Una herramienta simple para la gestión académica.
+                </p>
+            </div>
+        </section>
+
+        <aside class="w-full max-w-[520px] bg-[#f2f5fa] flex items-center justify-center px-6 sm:px-8 lg:px-10 py-8 border-l border-[#d8dde8]">
+            <div class="w-full max-w-[430px]">
+                <div class="flex items-center gap-3 mb-8 text-[#0a4ea3]">
+                    <div class="w-10 h-10 rounded-xl bg-[#dfeeff] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[26px]" data-weight="fill">school</span>
+                    </div>
+                    <span class="text-[2rem] sm:text-[2.2rem] font-bold leading-none tracking-[-0.04em]">Escolaris</span>
+                </div>
+
+                <h2 class="text-[2.3rem] sm:text-[2.6rem] leading-tight font-bold text-[#101828] tracking-[-0.04em]">Bienvenido de nuevo</h2>
+                <p class="mt-2 text-[1.1rem] text-[#475467]">Por favor, ingresa tus credenciales para continuar.</p>
+
+                <div class="mt-8 grid grid-cols-3 gap-2 rounded-xl border border-[#cfd8ea] bg-[#edf2fb] p-1" role="tablist" aria-label="Seleccionar tipo de usuario">
+                    <button type="button" class="user-role-option py-3 px-2 text-sm font-medium rounded-lg border border-[#d0d9eb] bg-white text-[#0c2f5b] shadow-sm transition-all duration-200 ease-in-out" data-role="Profesor" aria-pressed="true">Profesor</button>
+                    <button type="button" class="user-role-option py-3 px-2 text-sm font-medium rounded-lg text-[#475467] transition-all duration-200 ease-in-out" data-role="Admin" aria-pressed="false">Admin</button>
+                    <button type="button" class="user-role-option py-3 px-2 text-sm font-medium rounded-lg text-[#475467] transition-all duration-200 ease-in-out" data-role="Padre" aria-pressed="false">Padre</button>
+                </div>
+
+                <form class="mt-8 space-y-5">
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-[#344054]">Correo Electrónico</label>
+                        <div class="flex items-center gap-3 rounded-xl border border-[#cfd8ea] bg-white px-3 py-3 shadow-sm">
+                            <span class="material-symbols-outlined text-[#667085]" data-weight="fill">mail</span>
+                            <input type="email" value="nombre@colegio.edu" class="w-full bg-transparent text-base text-[#101828] placeholder-[#98a2b3] outline-none" placeholder="nombre@colegio.edu" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-[#344054]">Contraseña</label>
+                        <div class="flex items-center gap-3 rounded-xl border border-[#cfd8ea] bg-white px-3 py-3 shadow-sm">
+                            <span class="material-symbols-outlined text-[#667085]" data-weight="fill">lock</span>
+                            <input type="password" value="********" class="w-full bg-transparent text-base text-[#101828] placeholder-[#98a2b3] outline-none" placeholder="••••••••" />
+                            <span class="material-symbols-outlined text-[#667085] cursor-pointer" data-weight="fill">visibility_off</span>
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-2 text-sm text-[#344054]">
+                        <input type="checkbox" class="h-4 w-4 rounded border-[#cfd8ea] text-[#0a4ea3] focus:ring-[#0a4ea3]" checked />
+                        Mantener sesión iniciada
+                    </label>
+
+                    <button type="submit" class="mt-4 w-full rounded-xl bg-[#0a4ea3] hover:bg-[#0b58c4] text-white text-[1.1rem] font-semibold py-4 shadow-lg shadow-[#0a4ea3]/25 transition-colors">
+                        Iniciar Sesión <span aria-hidden="true">→</span>
+                    </button>
+                    
+                </form>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="w-full border-t border-[#d8dde8] bg-[#f2f5fa] px-6 py-4 text-center text-sm text-[#475467]">
+        <div class="flex justify-center gap-6 flex-wrap">
+            <a href="#" class="hover:text-[#0a4ea3]">Términos Legales</a>
+            <a href="#" class="hover:text-[#0a4ea3]">Privacidad</a>
+            <a href="#" class="hover:text-[#0a4ea3]">Ayuda</a>
         </div>
+    </footer>
 
-        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-lg" aria-label="Secciones de la aplicación">
-            <a href="calificaciones.html" class="group bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex items-center gap-lg hover:shadow-md hover:border-primary transition-all">
-                <div class="w-14 h-14 shrink-0 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[28px]" data-weight="fill">grading</span>
-                </div>
-                <div>
-                    <h2 class="text-headline-sm font-headline-md font-semibold text-on-background group-hover:text-primary transition-colors">Calificaciones</h2>
-                    <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Competencias, periodos, cortes y recuperación pedagógica.</p>
-                </div>
-            </a>
+    <script>
+        const roleButtons = document.querySelectorAll('.user-role-option');
 
-            <a href="code.html" class="group bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex items-center gap-lg hover:shadow-md hover:border-primary transition-all">
-                <div class="w-14 h-14 shrink-0 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[28px]" data-weight="fill">dashboard</span>
-                </div>
-                <div>
-                    <h2 class="text-headline-sm font-headline-md font-semibold text-on-background group-hover:text-primary transition-colors">Dashboard Docente</h2>
-                    <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Resumen de tus asignaturas y accesos rápidos.</p>
-                </div>
-            </a>
-
-            <a href="admin.html" class="group bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex items-center gap-lg hover:shadow-md hover:border-primary transition-all">
-                <div class="w-14 h-14 shrink-0 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[28px]" data-weight="fill">admin_panel_settings</span>
-                </div>
-                <div>
-                    <h2 class="text-headline-sm font-headline-md font-semibold text-on-background group-hover:text-primary transition-colors">Administración</h2>
-                    <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Usuarios, roles y asignación de materias.</p>
-                </div>
-            </a>
-
-            <a href="padres.html" class="group bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex items-center gap-lg hover:shadow-md hover:border-primary transition-all">
-                <div class="w-14 h-14 shrink-0 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[28px]" data-weight="fill">family_restroom</span>
-                </div>
-                <div>
-                    <h2 class="text-headline-sm font-headline-md font-semibold text-on-background group-hover:text-primary transition-colors">Portal para Padres</h2>
-                    <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Consulta de calificaciones por estudiante.</p>
-                </div>
-            </a>
-        </nav>
-    </div>
-</main>
-
-<footer class="w-full py-lg px-gutter flex justify-between items-center bg-surface-container-highest border-t border-outline-variant">
-    <span class="text-label-md font-bold text-on-surface-variant">© 2026 Escolaris.</span>
-    <span id="install-hint" class="text-label-sm font-label-sm text-on-surface-variant hidden">Instalable como app</span>
-</footer>
-
-<script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+        roleButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                roleButtons.forEach((btn) => {
+                    const isActive = btn === button;
+                    btn.classList.toggle('bg-white', isActive);
+                    btn.classList.toggle('text-[#0c2f5b]', isActive);
+                    btn.classList.toggle('shadow-sm', isActive);
+                    btn.classList.toggle('border', isActive);
+                    btn.classList.toggle('border-[#d0d9eb]', isActive);
+                    btn.classList.toggle('text-[#475467]', !isActive);
+                    btn.classList.toggle('bg-transparent', !isActive);
+                    btn.setAttribute('aria-pressed', String(isActive));
+                });
+            });
         });
-    }
-    window.addEventListener('beforeinstallprompt', () => {
-        document.getElementById('install-hint').classList.remove('hidden');
-    });
-</script>
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+            });
+        }
+        window.addEventListener('beforeinstallprompt', () => {
+            const installHint = document.getElementById('install-hint');
+            if (installHint) installHint.classList.remove('hidden');
+        });
+    </script>
 </body>
 </html>
